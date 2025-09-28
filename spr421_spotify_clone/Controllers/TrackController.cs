@@ -27,5 +27,33 @@ namespace spr421_spotify_clone.Controllers
             var response = await _trackService.CreateAsync(dto, audioPath);
             return this.ToActionResult(response);
         }
+        [HttpPut]
+        public async Task<IActionResult> UpdateAsync(UpdateTrackDto dto)
+        {
+            var respons = await _trackService.UpdateAsync(dto);
+            return this.ToActionResult(respons);
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> DeleteAsync([FromQuery]string id)
+        {
+            var responce = await _trackService.DeleteAsync(id);
+            return this.ToActionResult(responce);
+        }
+
+        [HttpGet("by-genre")]
+        public async Task<IActionResult> GetByGenre(string name)
+        {
+            var responce = await _trackService.GetByGenreAsync(name);
+            return this.ToActionResult(responce);
+        }
+
+        [HttpGet("by-title")]
+        public async Task<IActionResult> GetByTitle(string name)
+        {
+            var responce = await _trackService.GetByTitleAsync(name);
+            return this.ToActionResult(responce);
+        }
+
     }
 }

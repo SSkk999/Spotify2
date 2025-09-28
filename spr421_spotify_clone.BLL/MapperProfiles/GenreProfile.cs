@@ -15,6 +15,7 @@ namespace spr421_spotify_clone.BLL.MapperProfiles
             // UpdateGenreDto -> GenreEntity
             CreateMap<UpdateGenreDto, GenreEntity>()
                 .ForMember(dest => dest.NormalizedName, opt => opt.MapFrom(src => src.Name.ToUpper()));
+                
 
             // GenreEntity -> GenreDto
             CreateMap<GenreEntity, GenreDto>();

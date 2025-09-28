@@ -12,6 +12,12 @@ namespace spr421_spotify_clone.BLL.MapperProfiles
             CreateMap<CreateTrackDto, TrackEntity>()
                 .ForMember(dest => dest.AudioUrl, opt => opt.MapFrom(src => string.Empty))
                 .ForMember(dest => dest.GenreId, opt => opt.Ignore());
+
+            CreateMap<TrackEntity, TrackDto>()
+            .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre.Name))
+            .ForMember(dest => dest.Description, opt => opt.MapFrom(srs => srs.Description));
+
+            CreateMap<UpdateTrackDto, TrackEntity>();
         }
     }
 }
